@@ -6,6 +6,8 @@
 
 Can you tell a rising tone from a falling one if you throw away most of the audio? EchoAtlas turns a clip into 17 numbers, finds its closest neighbors and shows where that shortcut breaks down. All computation runs in your browser.
 
+![EchoAtlas displaying a rising signal and one misclassified example](preview.jpg)
+
 ## Hear the mistake
 
 1. Press **Rise**, then **Play clip**. The bright ridge climbs the spectrogram. Switch to **Fall** and watch the sign of *Shift* change.
