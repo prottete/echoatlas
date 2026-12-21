@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'">
+<title>EchoAtlas · Sound classifier</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<nav><strong>EchoAtlas</strong><span class="tag">● &nbsp; Local audio lab</span></nav>
+<div class="row">
+  <div><h1>What does it sound like?</h1><p>Pick a sound, listen to it and teach a classifier your own labels.</p></div>
+  <button class="primary" id="open">＋ Open audio</button><input id="clip" type="file" accept="audio/*" hidden>
+</div>
+<div id="notice" role="status"></div>
+<div class="grid">
+  <section>
+    <div class="row"><small id="source">Synthetic sample</small><button id="play">▶ Play clip</button></div>
+    <figure><canvas width="984" height="384" aria-label="Spectrogram from 0 to 8 kHz with waveform below"></canvas><div id="head" hidden></div></figure>
+    <div class="actions" id="samples"><button>Rise</button><button>Fall</button><button>Bell</button><button>Static</button></div>
+    <dl><div><dt>Length</dt><dd id="length"></dd></div><div><dt>Centroid</dt><dd id="center"></dd></div><div><dt>Shift</dt><dd id="slope"></dd></div></dl>
+  </section>
+  <section>
+    <small>01 / Nearest match</small><h2 id="guess"></h2>
+    <p>Weighted vote share among neighbors</p><div id="votes"></div>
+    <label for="k">Neighbors · <output id="count">3</output></label>
+    <input id="k" type="range" min="1" max="11" step="2" value="3">
+    <p>Even unfamiliar audio gets a closest match. A unanimous vote can still be wrong.</p>
+  </section>
+  <section>
+    <div class="row"><h2>Leave-one-out check</h2><strong class="tag" id="score"></strong></div>
+    <p>Each example sits out once. Read across from the real label to the prediction. Orange cells are mistakes.</p>
+    <div id="matrix"></div>
+  </section>
+  <section>
+    <small>02 / Training bank</small><h2 id="size"></h2>
+    <form class="actions"><input id="label" aria-label="Training label" required maxlength="22" placeholder="Label this clip"><button class="primary">Add clip</button></form>
+    <div class="actions"><button id="save">Export</button><button id="load">Import</button><button id="clear">Clear</button><button id="reset">Use demo</button></div>
+    <input id="json" type="file" accept=".json" hidden>
+    <p>Up to 120 examples. Export before leaving or replacing the bank. Only labels and features are saved.</p>
+  </section>
+</div>
+<footer>First 2 seconds · Channel 1 · 16 kHz · 6 MiB limit<a href="https://github.com/prottete/echoatlas">Source &amp; methods ↗</a></footer>
+</main>
+</body></html>
